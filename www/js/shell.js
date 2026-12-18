@@ -69,18 +69,19 @@
   let lastClick = null, lettingGo = null;
 
   function sendClick(button, event) {
-    const isDouble = lastClick && event.timeStamp - lastClick.time < DOUBLE_CLICK_MS &&
+    const byPointer = event.detail > 0;       // keyboard clicks have no position to compare
+    const isDouble = byPointer && lastClick && event.timeStamp - lastClick.time < DOUBLE_CLICK_MS &&
       Math.hypot(event.clientX - lastClick.x, event.clientY - lastClick.y) < DOUBLE_CLICK_PIXELS;
     const { input, doubleInput, value } = isDouble ? lastClick.data : button.dataset;
     const target = isDouble && doubleInput ? doubleInput : input;
     const send = () => Shiny.setInputValue(target, value, { priority: 'event' });
     clearTimeout(lettingGo);
-    if (!isDouble && doubleInput && button.classList.contains('focus')) {
+    if (byPointer && !isDouble && doubleInput && button.classList.contains('focus')) {
       lettingGo = setTimeout(send, LET_GO_MS);
     } else {
       send();
     }
-    lastClick = isDouble || !doubleInput ? null : {
+    lastClick = isDouble || !byPointer || !doubleInput ? null : {
       time: event.timeStamp, x: event.clientX, y: event.clientY,
       data: { input, doubleInput, value }
     };

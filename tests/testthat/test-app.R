@@ -72,6 +72,17 @@ test_that("a ranking row is picked by a click, let go by another and opened by t
   expect_no_app_errors(app)
 })
 
+test_that("quick keyboard clicks on different buttons are not a double-click", {
+  app <- local_app()
+  app$run_js(
+    "document.querySelectorAll('.rank')[6].click();
+     document.querySelector('#toolbar [data-value=trees]').click();"
+  )
+  app$wait_for_js("document.querySelector('.leaflet-trees-pane canvas')")
+  expect_true(trees_on(app))
+  expect_no_app_errors(app)
+})
+
 test_that("while zoomed in, two clicks on the chosen row stay put and one zooms out", {
   app <- local_app()
   city_zoom <- map_zoom(app)
