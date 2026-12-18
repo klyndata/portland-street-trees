@@ -30,6 +30,7 @@ app_ui <- function(db) {
     ),
     div(
       id = "window",
+      phone_note(db),
       menu_bar(db),
       toolbar(db),
       div(id = "workspace", left_dock(db), map_area(), right_dock(db)),
@@ -43,6 +44,18 @@ app_ui <- function(db) {
       ),
       mod_report_ui("report")
     )
+  )
+}
+
+# Shown only on phones (see app.css), where the title does not fit in the menu bar.
+phone_note <- function(db) {
+  div(
+    id = "phone-note",
+    div(
+      tags$b("Where Portland Needs Trees Most"), data_dates(db),
+      p("This map works best on a computer. You can still look around here.")
+    ),
+    icon_button("x", "Close this note", action_attrs("dismiss", "phone-note"))
   )
 }
 

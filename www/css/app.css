@@ -822,6 +822,43 @@ table.dataTable.table > tbody > tr.selected > * {
   }
 }
 
+/* ---- Note for phones ---- */
+
+#phone-note {
+  display: none;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex: none;
+  padding: 10px 10px 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: #e8f1e7;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+#phone-note b {
+  font-weight: 700;
+}
+
+#phone-note > div > b {
+  font-size: 18px;
+}
+
+#phone-note p {
+  margin: 4px 0 0;
+}
+
+#phone-note .data-dates {
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  #phone-note {
+    display: flex;
+  }
+}
+
 /* ---- Tree photos ---- */
 
 .link {

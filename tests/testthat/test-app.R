@@ -154,3 +154,15 @@ test_that("the attribute table and the report open", {
   expect_gt(file.size(app$get_download("report-pdf")), 100000)
   expect_no_app_errors(app)
 })
+
+test_that("phones get a note that can be closed, and computers do not", {
+  app <- local_app()
+  note_visible <- "document.querySelector('#phone-note')?.offsetHeight > 0"
+  expect_false(app$get_js(note_visible))
+  app$set_window_size(390, 760)
+  app$wait_for_js(note_visible)
+  expect_match(app$get_text("#phone-note"), "works best on a computer")
+  click_on(app, "#phone-note button")
+  app$wait_for_js("!document.querySelector('#phone-note')")
+  expect_no_app_errors(app)
+})

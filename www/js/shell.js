@@ -30,6 +30,7 @@
   }, true);
 
   const actions = {
+    dismiss(id) { byId(id).remove(); },
     dock(id) { setOpen(byId(id), !isOpen(byId(id))); },
     layout(state) {
       setOpen(byId('layout'), state === 'open');
